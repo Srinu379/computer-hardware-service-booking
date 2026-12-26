@@ -1,214 +1,143 @@
-# 🛠️ Computer Hardware Service Booking System
+# Computer Hardware Service Booking System
 
-A web-based application designed to digitize and streamline hardware service request management by replacing manual tracking with an organized, centralized system.
+A Java-based web application that digitizes hardware service requests and provides separate customer and administrator workflows for booking, viewing, and organizing service records.
 
----
+## Problem statement
 
-## 🚀 Problem Statement
+Manual service registers make it difficult to retain customer information, retrieve previous requests, and monitor pending and completed services. This project centralizes those records in a web application.
 
-Manual service request handling often leads to:
+## Implemented features
 
-* Poor tracking of repair requests
-* Loss of customer/service records
-* Lack of service status visibility
-* Inefficient handling of multiple requests
+### Customer workflow
+- Account registration with email OTP verification and duplicate-email checks.
+- Customer login and service selection.
+- Submit a service request with the issue type and description.
+- Retrieve customer-specific service history, timestamps, and request status.
+- Submit contact messages that are recorded against the customer ID.
+- Email OTP-based password recovery.
 
-This system addresses these issues by providing a structured platform for managing hardware service bookings efficiently.
+### Administrator workflow
+- Separate administrator login and dashboard.
+- Dashboard counts for total, pending, and completed requests.
+- View all requests or filter by pending/completed status.
+- Search service records by customer email.
+- Send emails using JavaMailSender.
+- View account information and change the administrator password.
 
----
+The application displays and filters stored service statuses; an administrator-facing status-update operation is not currently implemented.
 
-## 💡 Solution
+### Data handling and validation
+- Parameterized SQL queries using Spring JdbcTemplate.
+- SQL joins connecting customer details to service requests.
+- DTO-based form binding, Jakarta Validation annotations, and JSP validation messages.
+- Custom login validation and session management with a 30-minute inactivity timeout.
 
-Developed a centralized system where users can:
+## Technology stack
 
-* Submit hardware service requests
-* Track service status
-* Manage and organize service records digitally
+| Layer | Technologies |
+| --- | --- |
+| Backend | Java 17, Spring MVC 6.0.9, Spring IoC |
+| Database access | Spring JDBC, JdbcTemplate, BeanPropertyRowMapper |
+| Database | MySQL |
+| View | JSP, JSTL, HTML, CSS |
+| Email | JavaMailSender, Jakarta Mail |
+| Build | Maven (WAR packaging) |
+| Runtime configuration | Apache Tomcat 10.1 / Jakarta Servlet |
 
----
+Authentication uses custom application logic rather than Spring Security. A Dockerfile is included as historical deployment configuration, not a core application feature.
 
-## 🛠️ Tech Stack
+## Architecture
 
-| Layer           | Technology                   |
-| --------------- | ---------------------------- |
-| Backend         | Java, Spring MVC, Spring IoC |
-| Database Access | Spring JDBC, JdbcTemplate    |
-| View            | JSP                          |
-| Database        | MySQL                        |
-| Server          | Apache Tomcat 9              |
+The application follows Spring MVC with controllers, DTOs, a DAO interface and implementation, helper classes, and server-rendered JSP views.
 
----
-
-## ✨ Key Features
-
-### 🧾 Service Booking
-
-* Submit hardware repair/service requests
-* Capture issue type and description
-
-### 📋 Service Management
-
-* View all service requests
-* Track status (Pending / Completed)
-* Organized record management
-
-### 🔍 Data Handling
-
-* Structured storage using MySQL
-* Efficient retrieval using joins
-
-### 🔐 Authentication
-
-* Secure login for users and admin
-* Password update and recovery support
-
----
-
-## 🏗️ Architecture
-
-The application follows MVC (Model-View-Controller) architecture:
-
-* **Controller Layer** → Handles HTTP requests
-* **Service Layer** → Business logic and validation
-* **DAO Layer** → Database operations using JdbcTemplate
-* **View Layer (JSP)** → UI rendering
-
-**Flow:**
-Client → Controller → Service → DAO → Database → Response
-
----
-
-## 🗂️ Project Structure
-
+```mermaid
+flowchart LR
+    A[Customer / Administrator] --> B[Spring MVC controllers]
+    B --> C[DTOs and validation helpers]
+    B --> D[DAO / JdbcTemplate]
+    D --> E[(MySQL)]
+    B --> F[JavaMailSender]
+    D --> B
+    B --> G[JSP views]
 ```
+
+Controllers handle request routing, booking, authentication, and dashboard logic. DTOs transfer form and database data. The DAO implementation manages SQL queries, joins, counts, inserts, and password-related database operations. Helper classes handle OTP generation, validation, and email.
+
+## Project structure
+
+```text
 src/main/java/hardware/service/booking/
-├── controllers/     → Request handling
-├── DAO/             → Database access layer
-├── DTO/             → Data transfer objects
-└── servicelayer/    → Business logic
+├── controllers/    # Booking, login, registration and administrator workflows
+├── DAO/            # UserDao, UserDaoImpl and mail sender configuration
+├── DTO/            # Form and database data objects
+└── servicelayer/   # Validation, OTP and email helpers
 
 src/main/webapp/
 ├── WEB-INF/
-│   ├── views/       → JSP pages
-│   ├── web.xml      → Dispatcher configuration
-│   └── beans.xml    → Spring configuration
+│   ├── views/      # JSP pages
+│   ├── beans.xml   # Spring configuration
+│   └── web.xml     # DispatcherServlet configuration
+└── resources/      # CSS assets
+
+pom.xml
+Dockerfile
 ```
 
----
+## Database design
 
-## 🗄️ Database Schema
+The following logical tables and columns are referenced by the application's queries. A standalone SQL schema or migration script is not currently included.
 
-The system uses a relational database with the following core tables:
+| Table | Purpose / key fields |
+| --- | --- |
+| `users` | Customer ID, email, username and account information |
+| `Ausers` | Administrator ID, email, username and account information |
+| `issues` | Request ID, customer ID, issue, description, creation timestamp and status |
+| `messages` | Message ID, customer ID and message content |
 
-### 👤 Users Table
+The `userid` field associates service requests and contact messages with customers. SQL joins combine customer and request data; aggregate queries calculate the dashboard counts.
 
-Stores registered user details.
+## Booking workflow
 
-| Column   | Description    |
-| -------- | -------------- |
-| id       | Unique user ID |
-| email    | User email     |
-| userName | Username       |
-| passWord | User password  |
+1. A customer signs in and selects a hardware service.
+2. The customer submits the request form with the issue and description.
+3. The controller validates the form, retrieves the customer identifier, and inserts the request.
+4. The customer can retrieve their own service history.
+5. Administrators can view the stored requests, filter by status, and search by customer email.
 
----
+## Local development
 
-### 👨‍💼 Admin Users Table (`Ausers`)
-
-Stores admin credentials.
-
-| Column   | Description    |
-| -------- | -------------- |
-| id       | Admin ID       |
-| email    | Admin email    |
-| passWord | Admin password |
-
----
-
-### 🛠️ Issues Table
-
-Stores service requests.
-
-| Column      | Description         |
-| ----------- | ------------------- |
-| id          | Issue ID            |
-| userid      | References users.id |
-| issue       | Issue type          |
-| description | Issue details       |
-| createdAt   | Timestamp           |
-| status      | Pending / Completed |
-
----
-
-### 💬 Messages Table
-
-Stores communication messages.
-
-| Column  | Description         |
-| ------- | ------------------- |
-| id      | Message ID          |
-| userid  | References users.id |
-| message | Message content     |
-
----
-
-## 🔗 Relationships
-
-* One user can have multiple service requests
-* One user can have multiple messages
-* Issues are linked to users via `userid`
-
----
-
-## ⚙️ Setup Instructions
-
-### Local Setup
+Prerequisites: JDK 17, Maven, MySQL and a Jakarta-compatible Tomcat 10.1 installation.
 
 ```bash
-git clone https://github.com/Srinu379/computer-hardware-service-booking
+git clone https://github.com/Srinu379/computer-hardware-service-booking.git
+cd computer-hardware-service-booking
+mvn clean package
 ```
 
-1. Import as Maven project
-2. Configure MySQL database
-3. Set database credentials
-4. Deploy on Apache Tomcat 9
-5. Run at: http://localhost:8080
+Create a MySQL database and provision the required tables using the DAO queries and logical table overview above. Configure these environment variables before starting Tomcat:
 
----
+```text
+SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/your_database
+SPRING_DATASOURCE_USERNAME=your_username
+SPRING_DATASOURCE_PASSWORD=your_password
+```
 
-## ⚙️ Challenges & Solutions
+Deploy `target/Hardware-Service-Booking.war` to Tomcat. The generated context path is normally `/Hardware-Service-Booking` unless deployed as ROOT. Email-based features require mail configuration suitable for a local development environment; never commit real credentials.
 
-* **Problem:** Managing multiple service requests
-  **Solution:** Designed structured database with status tracking
+The Dockerfile is included for historical deployment configuration. Its WAR filename must be aligned with the Maven output before using it to build an image.
 
-* **Problem:** Tracking service progress
-  **Solution:** Added status field (pending/completed)
+## Project scope and future improvements
 
-* **Problem:** Avoiding data inconsistency
-  **Solution:** Used relational mapping with joins
+This is an educational application, not a production-ready service platform.
 
----
+- Add a controlled service status-update workflow.
+- Strengthen authentication, authorization, and secret management.
+- Improve validation, error handling, and pagination.
+- Add notifications, database migrations, and automated tests.
 
-## ⚠️ Limitations
-
-* No real-time notifications
-* No pagination for large datasets
-* Basic UI design
-
----
-
-## 📌 Key Takeaways
-
-* Demonstrates backend development using Spring MVC
-* Implements relational database design with joins
-* Shows practical service booking workflow
-* Highlights structured problem-solving approach
-
----
-
-## 👨‍💻 Author
+## Author
 
 **Vanam Srinivas**
 
-* GitHub: https://github.com/Srinu379
-* LinkedIn: https://linkedin.com/in/srinivas-vanam-79a72829b
+- [GitHub](https://github.com/Srinu379)
+- [LinkedIn](https://linkedin.com/in/srinivas-vanam-79a72829b)
