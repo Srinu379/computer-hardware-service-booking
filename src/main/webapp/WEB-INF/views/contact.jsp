@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,7 +24,7 @@
             <li><a href="<c:url value='about-us' />">About</a></li>
             <li><a href="<c:url value='contact-us' />">Contact</a></li>
             <li><a href="<c:url value='service-now' />">Service Status</a></li>
-            <li><a href="<c:url value='/' />" class="btn-logout">Logout</a></li>
+            <li><form method="post" action="<c:url value='/logout'/>" style="display:inline"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.demoCsrfToken}'/>"/><button type="submit" class="btn-logout">Logout</button></form></li>
         </ul>
     </nav>
     </header>
@@ -40,14 +40,16 @@
                 </div>
                 <div>
                     <h2>Email</h2>
-                    <p>2210030391@klh.edu.in</p>
+                    <p>demo-support@example.invalid</p>
                 </div>
                 <div>
                     <h2>Phone</h2>
-                    <p>+91 9876543210</p>
+                    <p>Demo only</p>
                 </div>
             </div>
-            <form:form class="contact-form" action="contact-success?emailUser=${email}" modelAttribute="user">
+            <p>Portfolio demo: please use sample text only. Submitted text is replaced with a synthetic example.</p>
+        <form:form class="contact-form" action="contact-success" modelAttribute="user">
+            <input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.demoCsrfToken}'/>"/>
                 <form:input name="name" path="userName" placeholder="Enter your name" readonly="true" />
                 <form:input name="email" path="email" placeholder="Enter your email" readonly="true" />
                 <form:textarea name="message" path="message" placeholder="Enter your message"/>

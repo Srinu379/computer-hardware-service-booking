@@ -31,7 +31,7 @@ public class UserDaoImpl implements UserDao{
 		
 		String sql = "INSERT INTO users(id,email,userName,passWord) VALUES(?,?,?,?)";
 		
-		Object object[] = {user.getId(),user.getEmail(),user.getUserName(),user.getPassWord()};
+		Object object[] = {user.getId(),user.getEmail(),user.getUserName(),hardware.service.booking.security.DemoPasswords.encode(user.getPassWord())};
 		
 		jdbcTemplate.update(sql,object);
 	}
@@ -81,7 +81,7 @@ public class UserDaoImpl implements UserDao{
 	@Override
 	public UserLoginDto getAdminDetails(String email) {
 		
-		String sql = "select * from Ausers where email = ? ";
+		String sql = "select * from ausers where email = ? ";
 		
 		try {
 			
@@ -204,7 +204,7 @@ public class UserDaoImpl implements UserDao{
 		
 		String sql = "update users set passWord = ? where email = ?";
 		
-		jdbcTemplate.update(sql,user.getPassword(),user.getEmail());
+		jdbcTemplate.update(sql,hardware.service.booking.security.DemoPasswords.encode(user.getPassword()),user.getEmail());
 		
 	}
 	
@@ -231,7 +231,7 @@ public class UserDaoImpl implements UserDao{
 		
 		String sql = "update ausers set passWord = ? where email = ?";
 		
-		int rowCount = jdbcTemplate.update(sql,user.getNewPassword(),user.getEmail());
+		int rowCount = jdbcTemplate.update(sql,hardware.service.booking.security.DemoPasswords.encode(user.getNewPassword()),user.getEmail());
 		
 		if(rowCount==0)
 			return false;
@@ -249,15 +249,10 @@ public class UserDaoImpl implements UserDao{
 	}
 	
 	
-//	public DriverManagerDataSource getDataSource() {
-//	    DriverManagerDataSource dataSource = new DriverManagerDataSource();
-//	    dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
-//	    dataSource.setUrl("jdbc:mysql://localhost:3306/servicebooking?useSSL=false&allowPublicKeyRetrieval=true");
-//	    dataSource.setUsername("root");
-//	    dataSource.setPassword("Srinu379@");
-//	    return dataSource;
-//	}
+
 	
+	public int getMessageCount(){return jdbcTemplate.queryForObject("select count(*) from messages",Integer.class);}
+
 	public DriverManagerDataSource getDataSource() {
 	    DriverManagerDataSource dataSource = new DriverManagerDataSource();
 	    dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");

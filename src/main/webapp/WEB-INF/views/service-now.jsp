@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 
 
@@ -24,14 +24,14 @@
             <c:forEach items="${userServiceDetails}" var="user">
                 <div class="complaint-card">
                     <i class="fas fa-tools complaint-icon"></i>
-                    <h2>Issue : ${user.issue}</h2>
-                    <p>Description : ${user.description}</p>
+                    <h2>Issue : <c:out value="${user.issue}"/></h2>
+                    <p>Description : <c:out value="${user.description}"/></p>
                     <p>
-                        <span class="status status-${user.status.toLowerCase()}">Status : ${user.status}</span>
+                        <span class="status status-${user.status.toLowerCase()}">Status : <c:out value="${user.status}"/></span>
                     </p>
                     <p class="date">
                         <i class="far fa-calendar-alt"></i>
-                        Registered time : ${user.createdAt}
+                        Registered time : <c:out value="${user.createdAt}"/>
                     </p>
                 </div>
             </c:forEach>

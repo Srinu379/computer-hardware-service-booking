@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,19 +19,15 @@
             <section class="auth-options">
                 <div class="auth-card">
                     <h2>Customer Login</h2>
-                    <p>Already have an account? Sign in here.</p>
+                    <p>Demo customer account: demo.user@example.invalid / Demo User / DemoUser!2027</p>
                     <a href="<c:url value='login' />" class="btn btn-primary">Login</a>
                 </div>
                 
-                <div class="auth-card">
-                    <h2>Register</h2>
-                    <p>New to our service? Create an account.</p>
-                    <a href="<c:url value='register' />" class="btn btn-secondary">Register</a>
-                </div>
+                <div class="auth-card"><h2>Portfolio Demo</h2><p>Uses only fictional records. Enrollment, password changes and email are disabled. Do not enter personal information.</p></div>
 
                 <div class="auth-card">
                     <h2>Computer Engineer Login</h2>
-                    <p>For authorized engineers only.</p>
+                    <p>Demo engineer account: demo.admin@example.invalid / Demo Engineer / DemoAdmin!2027</p>
                     <a href="<c:url value='login-page' />" class="btn btn-tertiary">Engineer Login</a>
                 </div>
             </section>

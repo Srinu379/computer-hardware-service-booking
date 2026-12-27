@@ -13,7 +13,7 @@ public class Validation {
 		else if(!user.getUserName().equals(userInfo.getUserName()))
 			return false;
 		
-		else if(!user.getPassWord().equals(userInfo.getPassWord()))
+		else if(!hardware.service.booking.security.DemoPasswords.matches(user.getPassWord(),userInfo.getPassWord()))
 			return false;
 		
 		return true;
@@ -25,7 +25,7 @@ public class Validation {
 		 if(!user.getEmail().equals(userInfo.getEmail()))
 				return false;
 	 
-		else if(!user.getPassWord().equals(userInfo.getPassWord()))
+		else if(!hardware.service.booking.security.DemoPasswords.matches(user.getPassWord(),userInfo.getPassWord()))
 			return false;
 		
 		return true;

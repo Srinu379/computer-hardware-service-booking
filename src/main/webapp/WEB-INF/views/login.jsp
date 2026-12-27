@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,7 +16,7 @@
     		let userName = document.getElementById("userName").value.trim();
     		let passWord = document.getElementById("passWord").value;
     		let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    		
+
     		if(!emailRegex.test(email))
     		{
     			alert("Please enter a valid email address");
@@ -32,7 +32,7 @@
     			alert("Your password should contain atleast 8 characters");
     			return false;
    			}
-    		return true;	
+        return true;
     	}
     </script>
 </head>
@@ -40,35 +40,36 @@
     <div class="login-container">
         <h2><i class="fas fa-laptop-code"></i> Login</h2>
         <form:form action="process-login?user=user" modelAttribute="userLogin" onsubmit="return validate()">
+            <input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.demoCsrfToken}'/>"/>
             <div class="input-group">
                 <label for="email"><i class="fas fa-envelope"></i> Email:</label>
                 <form:input path="email" id="email"/>
                 <form:errors path="email" cssClass="error"/>
             </div>
-            
+
             <div class="input-group">
                 <label for="userName"><i class="fas fa-user"></i> Username:</label>
                 <form:input path="userName" id="userName" />
                 <form:errors path="userName" cssClass="error"/>
             </div>
-            
+
             <div class="input-group">
                 <label for="passWord"><i class="fas fa-lock"></i> Password:</label>
                 <form:password path="passWord" id="passWord" />
                 <form:errors path="passWord" cssClass="error"/>
             </div>
-            
+
             <c:if test="${not empty errorMessage}">
-            	<div class="error-message show">${errorMessage}</div>
+                <div class="error-message show"><c:out value="${errorMessage}"/></div>
             </c:if>
-            
+
             <button type="submit" class="submit-btn">
                 <i class="fas fa-sign-in-alt"></i> Login
             </button>
         </form:form>
         <div class="additional-links">
-            <a href="<c:url value='forgot-password' />" class="forgot-password">Forgot Password?</a>
-            <a href="<c:url value='register' />" class="register">Register</a>
+
+
         </div>
     </div>
 </body>

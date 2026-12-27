@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 
 <!DOCTYPE html>
@@ -33,7 +33,7 @@
                         <i class="fas fa-user-circle"></i>
                     </div>
                     <div class="profile-info">
-                        <h2 class="profile-name">${users.userName}</h2>
+                        <h2 class="profile-name"><c:out value="${users.userName}"/></h2>
                         <p class="profile-subtitle">
                             <i class="fas ${gender == 'FEMALE' ? 'fa-female' : 'fa-male'}"></i>
                             ${gender} - 20 years
@@ -47,21 +47,19 @@
                             <span class="detail-label">
                                 <i class="fas fa-envelope"></i> Email
                             </span>
-                            <span class="detail-value">${users.email}</span>
+                            <span class="detail-value"><c:out value="${users.email}"/></span>
                         </div>
                         <div class="detail-item">
                             <span class="detail-label">
                                 <i class="fas fa-phone"></i> Phone
                             </span>
-                            <span class="detail-value">9842771911</span>
+                            <span class="detail-value">Demo only</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="action-buttons">
-                    <a href="<c:url value='change-password' />" class="btn btn-secondary">
-                        <i class="fas fa-key"></i> Change Password
-                    </a>
+                    <span>Password changes disabled in demo</span>
                 </div>
             </div>
         </main>

@@ -9,6 +9,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PostMapping;
+import java.util.Set;
+import jakarta.servlet.http.HttpServletResponse;
 
 import hardware.service.booking.DAO.UserDaoImpl;
 import hardware.service.booking.DTO.UserBookDto;
@@ -44,21 +47,20 @@ public class HomePageController {
 		return "contact";
 	}
 	
-	@RequestMapping("/contact-success")
-	public String getContactSuccessPage(UserMessageSendDto userMessageSendDto,@RequestParam("email") String email)
-	{
-		
-		System.out.println(email);
-		
-		UserIdDto userId = userDaoImpl.getUserId(email);
-		
-		userMessageSendDto.setUserId(userId.getId());
-		
-		userDaoImpl.insert(userMessageSendDto);
-		
-		return "contact-success";
-	}
-	
+	@PostMapping("/contact-success")
+	public String getContactSuccessPage(UserMessageSendDto msg,HttpSession session,HttpServletResponse response) {
+        String body=msg.getMessage();
+        if(body==null || body.isBlank() || body.length()>500){response.setStatus(400);return "database-failed";}
+        String email=(String)session.getAttribute("email");
+        UserIdDto actual=userDaoImpl.getUserId(email);
+        msg.setId(java.util.UUID.randomUUID().toString());
+        msg.setUserId(actual.getId());
+        msg.setMessage("Synthetic portfolio contact request");
+        if(userDaoImpl.getMessageCount()>=1000){response.setStatus(429);return "database-failed";}
+        userDaoImpl.insert(msg);
+        return "contact-success";
+    }
+
 	@RequestMapping("/homepage")
 	public String getHomePage()
 	{
@@ -76,7 +78,9 @@ public class HomePageController {
 	{
 		String email = (String) session.getAttribute("email");
 		String userName = (String) session.getAttribute("userName");
-		String issue = serviceName;
+		if(!Set.of("Hardware Repair","System Upgrades","Data Recovery","Network Setup","Virus Removal","Custom PC Building").contains(serviceName))
+            return "database-failed";
+        String issue = serviceName;
 		String description = serviceName;
 		
 		if(email==null || userName==null)
@@ -92,26 +96,22 @@ public class HomePageController {
 		return "book-form";
 	}
 	
-	@RequestMapping("/process-book-form")
-	public String getSuccessPage(@Valid @ModelAttribute("UserBookDto") UserBookDto user,BindingResult result)
-	{
-		if(result.hasErrors())
-		{
-			return "book-form";
-		}
-			
-		UserIdDto userIdDto = userDaoImpl.getUserId(user.getEmail());
-		
-		userIdDto.setIssue(user.getIssue());
-		
-		userIdDto.setDescription(user.getDescription());
-		
-		userDaoImpl.insert(userIdDto);
-		
-		return "service-request-successful";
-	}
-	
-	
+	@PostMapping("/process-book-form")
+	public String getSuccessPage(@Valid @ModelAttribute("UserBookDto") UserBookDto user,BindingResult result,HttpSession session,HttpServletResponse response) {
+        if(result.hasErrors()) return "book-form";
+        Set<String> services=Set.of("Hardware Repair","System Upgrades","Data Recovery","Network Setup","Virus Removal","Custom PC Building");
+        if(!services.contains(user.getIssue()) || user.getDescription()==null || user.getDescription().isBlank()){
+            response.setStatus(400);return "database-failed";
+        }
+        if(userDaoImpl.getCount()>=1000){response.setStatus(429);return "database-failed";}
+        String email=(String)session.getAttribute("email");
+        UserIdDto actual=userDaoImpl.getUserId(email);
+        actual.setIssue(user.getIssue());
+        actual.setDescription("Synthetic demo request: "+user.getIssue());
+        userDaoImpl.insert(actual);
+        return "service-request-successful";
+    }
+
 	@RequestMapping("/service-now")
 	public String getServiceNowPage(Model model,HttpSession session)
 	{
@@ -125,12 +125,10 @@ public class HomePageController {
 		
 		UserServiceDto userServiceDto = userDaoImpl.getUserServiceId(email);
 		
-		List<UserServiceDto> userServiceDetails = (ArrayList<UserServiceDto>) userDaoImpl.getUserServiceDetails(userServiceDto.getId());
+		List<UserServiceDto> userServiceDetails = userDaoImpl.getUserServiceDetails(userServiceDto.getId());
 		
 		model.addAttribute("userServiceDetails",userServiceDetails);
-		
-		System.out.println(userServiceDetails);
-		
+
 		return "service-now";
 	}
 	

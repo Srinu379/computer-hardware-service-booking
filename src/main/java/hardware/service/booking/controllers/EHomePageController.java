@@ -20,8 +20,6 @@ public class EHomePageController {
 
 	private UserDaoImpl userDaoImpl = new UserDaoImpl();
 	
-	private SendMessage message = new SendMessage();
-	
 	@RequestMapping("/e-homepage")
 	public String getHomePage(Model model)
 	{
@@ -69,22 +67,7 @@ public class EHomePageController {
 		
 		return "issues";
 	}
-	
-	@RequestMapping("/send-email")
-	public String getEmailPage()
-	{
-	
-		return "email";
-	}
-	
-	@RequestMapping("/send-email-success")
-	public String getEmailSuccessPage(UserEmailDto user)
-	{
-		
-		message.send(user);
-		
-		return "email-successful";
-	}
+
 	
 	@RequestMapping("/profile-page")
 	public String getPerformancePage(Model model,HttpSession session)
@@ -96,51 +79,20 @@ public class EHomePageController {
 			return "e-homepage";
 		}
 		
-		UserLoginDto user = userDaoImpl.getUserDetails(email);
+		UserLoginDto user = userDaoImpl.getAdminDetails(email);
 		
 		model.addAttribute("users",user);
 		
 		return "profile";
 	}
-	
-	@RequestMapping("/edit-page")
-	public String getEditPage()
-	{
-		
-		return "editpage";
-	}
-	
-	@RequestMapping("/change-password")
-	public String getChangePasswordPage()
-	{
-		return "change-password";
-	}
-	
-	@RequestMapping("/process-change-password")
-	public String processChangePassword(UpdatePasswordDto userEnteredInfo)
-	{
-		
-		System.out.println(userEnteredInfo.getEmail());
-		System.out.println(userEnteredInfo.getPassWord());
-		
-		if(!userDaoImpl.changePassword(userEnteredInfo))
-		{
-		  return "change-password";
-		}
-		
-		return "update-successful";
-	}
+
 	
 	@RequestMapping("/search-users")
 	public String getUserIssues(Model model,UserDto user)
 	{
-		
-		System.out.println(user.getEmail());
-		
+
 		List<UserIssueDto> users = userDaoImpl.getUserIssues(user.getEmail());
-		
-		System.out.println(user.getEmail());
-		
+
 		model.addAttribute("users",users);
 		
 		return "issues";

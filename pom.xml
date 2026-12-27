@@ -44,6 +44,13 @@
             <version>${spring.version}</version>
         </dependency>
 
+        <!-- Jakarta EE APIs supplied by Tomcat 10.1 -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
         <!-- Jakarta EE dependencies -->
         <dependency>
             <groupId>jakarta.servlet.jsp.jstl</groupId>
@@ -119,16 +126,6 @@
         </dependency>
 
         <!-- JSTL -->
-        <dependency>
-            <groupId>org.apache.taglibs</groupId>
-            <artifactId>taglibs-standard-impl</artifactId>
-            <version>1.2.5</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.taglibs</groupId>
-            <artifactId>taglibs-standard-spec</artifactId>
-            <version>1.2.5</version>
-        </dependency>
         
         <dependency>
             <groupId>com.sun.mail</groupId>

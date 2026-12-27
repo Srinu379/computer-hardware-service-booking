@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +12,9 @@
 <body>
     <div class="login-container">
         <h2><i class="fas fa-laptop-code"></i> Hardware Issue Report</h2>
+        <p>Portfolio demo: please use sample text only. Submitted text is replaced with a synthetic example.</p>
         <form:form action="process-book-form" modelAttribute="UserBookDto">
+            <input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.demoCsrfToken}'/>"/>
             <label for="email">Email:</label>
             <form:input path="email" readonly="true" />
             

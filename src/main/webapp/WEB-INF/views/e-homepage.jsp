@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,14 +21,14 @@
                 <li><a href="#overview">Overview</a></li>
                 <li><a href="<c:url value='view-pending-issues' />">Issues</a></li>
                 <li><a href="<c:url value='profile-page' />">Profile</a></li>
-                <li><a href="<c:url value='/' />" class="btn-logout">Logout</a></li>
+                <li><form method="post" action="<c:url value='/logout'/>" style="display:inline"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.demoCsrfToken}'/>"/><button type="submit" class="btn-logout">Logout</button></form></li>
             </ul>
         </nav>
     </header>
 
     <main>
          <section id="hero">
-            <h1>Welcome, ${userName}</h1>
+            <h1>Welcome, <c:out value="${userName}"/></h1>
             <p>Here's your overview for today</p>
         </section>
 
@@ -63,7 +63,7 @@
                     <a href="<c:url value='view-completed-issues' />" class="btn-cta">View Completed Issues</a>
                 </div>
                 <div class="feature">
-                    <a href="<c:url value='send-email' />" class="btn-cta">Send Email</a>
+                    <span>Email disabled in demo</span>
                 </div>
                 <div class="feature">
                     <a href="<c:url value='view-pending-issues' />" class="btn-cta">View Pending Issues</a>
@@ -88,7 +88,7 @@
             </div>
             <div class="footer-section">
                 <h3>Contact Us</h3>
-                <p>Email: 2210030391@klh.edu.in</p>
+                <p>Email: demo-support@example.invalid</p>
                 <p>Phone: (123) 456-7890</p>
             </div>
         </div>

@@ -1,3 +1,5 @@
+> **Portfolio demo branch.** See [demo deployment instructions](deploy/README.md). No live email, registration or password reset; synthetic data only. Original learning-project behavior is retained on master.
+
 # Computer Hardware Service Booking System
 
 A Java-based web application that digitizes hardware service requests and provides separate customer and administrator workflows for booking, viewing, and organizing service records.

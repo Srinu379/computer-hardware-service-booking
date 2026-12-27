@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -41,16 +41,16 @@
 					    <c:when test="${not empty users}">
 					        <c:forEach items="${users}" var="user">
 					            <tr>
-					                <td data-label="Student Name">${user.userName}</td>
-					                <td data-label="Roll No">${user.issue}</td>
-					                <td data-label="Department">${user.description}</td>
-					                <td data-label="Description">${user.email}</td>
+					                <td data-label="Student Name"><c:out value="${user.userName}"/></td>
+					                <td data-label="Roll No"><c:out value="${user.issue}"/></td>
+					                <td data-label="Department"><c:out value="${user.description}"/></td>
+					                <td data-label="Description"><c:out value="${user.email}"/></td>
 					                <td data-label="Status">
 									    <span class="status-cell ${user.status.toLowerCase() == 'pending' ? 'status-pending' : 'status-completed'}">
 									        ${user.status}
 									    </span>
 									</td>
-									<td data-label="Registered Time">${user.createdAt}</td>
+									<td data-label="Registered Time"><c:out value="${user.createdAt}"/></td>
 					            </tr>
 					        </c:forEach>
 					    </c:when>

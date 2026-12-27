@@ -257,7 +257,7 @@ body {
                     <li><a href="#overview">Overview</a></li>
                     <li><a href="<c:url value='view-pending-issues' />">Issues</a></li>
                     <li><a href="<c:url value='profile-page' />">Profile</a></li>
-                    <li><a href="<c:url value='/' />" class="btn btn-primary">Logout</a></li>
+                    <li><form method="post" action="<c:url value='/logout'/>" style="display:inline"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.demoCsrfToken}'/>"/><button type="submit" class="btn btn-primary">Logout</button></form></li>
                 </ul>
                 <div class="menu-toggle">
                     <i class="fas fa-bars"></i>
@@ -269,7 +269,7 @@ body {
     <main>
         <div class="container">
             <section class="hero">
-                <h1>Welcome, ${userName}</h1>
+                <h1>Welcome, <c:out value="${userName}"/></h1>
                 <p>Here's your overview for today</p>
             </section>
 
@@ -305,10 +305,7 @@ body {
                         <i class="fas fa-check-double card-icon"></i>
                         <h3>View Completed Issues</h3>
                     </a>
-                    <a href="<c:url value='send-email' />" class="card action-card">
-                        <i class="fas fa-envelope card-icon"></i>
-                        <h3>Send Email</h3>
-                    </a>
+                    <div class="card">Email disabled in demo</div>
                     <a href="<c:url value='view-pending-issues' />" class="card action-card">
                         <i class="fas fa-hourglass-half card-icon"></i>
                         <h3>View Pending Issues</h3>
